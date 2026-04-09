@@ -1,0 +1,31 @@
+name: qibla_finder
+description: "A Qibla Finder app with compass, Google Qibla Finder, and multilingual support."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+  flutter_localizations:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+  shared_preferences: ^2.2.3
+  flutter_compass: ^0.8.1
+  geolocator: ^13.0.1
+  webview_flutter: ^4.7.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true
