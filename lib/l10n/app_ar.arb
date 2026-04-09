@@ -20,5 +20,17 @@
   "developer": "المطور",
   "version": "الإصدار",
   "disclaimer": "قد تختلف دقة البوصلة حسب الجهاز والبيئة المحيطة.",
-  "selectLanguage": "اختر اللغة"
+  "selectLanguage": "اختر اللغة",
+
+  "headingLabel": "الاتجاه",
+  "qiblaDirectionLabel": "اتجاه القبلة",
+  "facingQibla": "أنت تواجه القبلة",
+  "adjustDirection": "عدّل الاتجاه",
+  "locationPermissionDenied": "تم رفض إذن الموقع أو أن GPS مغلق.",
+  "compassNotAvailable": "البوصلة غير متوفرة على هذا الجهاز",
+  "readyStatus": "جاهز",
+  "loadingStatus": "جارٍ التحميل...",
+  "latLabel": "خط العرض",
+  "lngLabel": "خط الطول",
+  "calibrationMessage": "حرّك هاتفك على شكل الرقم 8 لمعايرة البوصلة.\nأبعده عن الأجسام المعدنية."
 }

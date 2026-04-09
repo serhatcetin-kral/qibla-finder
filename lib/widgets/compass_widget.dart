@@ -13,7 +13,10 @@ class CompassWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double relativeQibla = (qiblaDirection - heading + 360) % 360;
+    final normalizedHeading = (heading + 360) % 360;
+    final normalizedQibla = (qiblaDirection + 360) % 360;
+
+    final relativeAngle = (normalizedQibla - normalizedHeading) % 360;
 
     return SizedBox(
       width: 280,
@@ -31,42 +34,53 @@ class CompassWidget extends StatelessWidget {
             ),
           ),
 
-          // Compass letters
-          const Positioned(top: 20, child: Text('N', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
-          const Positioned(bottom: 20, child: Text('S', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
-          const Positioned(left: 20, child: Text('W', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
-          const Positioned(right: 20, child: Text('E', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold))),
-
-          // Phone heading arrow
-          Transform.rotate(
-            angle: -heading * pi / 180,
-            child: const Icon(
-              Icons.navigation,
-              size: 100,
-              color: Colors.grey,
+          const Positioned(
+            top: 18,
+            child: Text(
+              'N',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+          ),
+          const Positioned(
+            bottom: 18,
+            child: Text(
+              'S',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+          ),
+          const Positioned(
+            left: 18,
+            child: Text(
+              'W',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+            ),
+          ),
+          const Positioned(
+            right: 18,
+            child: Text(
+              'E',
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
           ),
 
-          // Qibla arrow
           Transform.rotate(
-            angle: relativeQibla * pi / 180,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: const [
-                Icon(
-                  Icons.arrow_upward,
-                  size: 80,
-                  color: Colors.red,
-                ),
-                Text(
-                  'Qibla',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    color: Colors.red,
-                  ),
-                ),
-              ],
+            angle: relativeAngle * pi / 180,
+            child: const Icon(
+              Icons.navigation,
+              size: 110,
+              color: Colors.red,
+            ),
+          ),
+
+          const Positioned(
+            bottom: 55,
+            child: Text(
+              'Qibla',
+              style: TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+                color: Colors.red,
+              ),
             ),
           ),
         ],

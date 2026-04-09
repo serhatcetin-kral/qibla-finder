@@ -5,7 +5,9 @@ import '../services/settings_service.dart';
 import '../l10n/app_localizations.dart';
 
 class LanguageScreen extends StatefulWidget {
-  const LanguageScreen({super.key});
+  final bool fromSettings;
+
+  const LanguageScreen({super.key, this.fromSettings = false});
 
   @override
   State<LanguageScreen> createState() => _LanguageScreenState();
@@ -19,9 +21,16 @@ class _LanguageScreenState extends State<LanguageScreen> {
 
     if (!mounted) return;
 
+    // Update app locale
     MyApp.setLocale(context, Locale(_selectedLanguage));
 
-    Navigator.pushReplacementNamed(context, '/home');
+    // VERY IMPORTANT:
+    // Clear old pages and go fresh to Home
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      '/home',
+          (route) => false,
+    );
   }
 
   Widget _buildLanguageTile({

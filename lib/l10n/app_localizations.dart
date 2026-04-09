@@ -227,6 +227,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Language'**
   String get selectLanguage;
+
+  /// No description provided for @headingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Heading'**
+  String get headingLabel;
+
+  /// No description provided for @qiblaDirectionLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla Direction'**
+  String get qiblaDirectionLabel;
+
+  /// No description provided for @facingQibla.
+  ///
+  /// In en, this message translates to:
+  /// **'You are facing Qibla'**
+  String get facingQibla;
+
+  /// No description provided for @adjustDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust direction'**
+  String get adjustDirection;
+
+  /// No description provided for @locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission denied or GPS is off.'**
+  String get locationPermissionDenied;
+
+  /// No description provided for @compassNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass not available on this device'**
+  String get compassNotAvailable;
+
+  /// No description provided for @readyStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get readyStatus;
+
+  /// No description provided for @loadingStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get loadingStatus;
+
+  /// No description provided for @latLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lat'**
+  String get latLabel;
+
+  /// No description provided for @lngLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Lng'**
+  String get lngLabel;
+
+  /// No description provided for @calibrationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects.'**
+  String get calibrationMessage;
 }
 
 class _AppLocalizationsDelegate

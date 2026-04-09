@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_compass/flutter_compass.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:vibration/vibration.dart';
 
 import '../services/location_service.dart';
 import '../services/qibla_service.dart';
@@ -17,59 +18,114 @@ class QiblaCompassScreen extends StatefulWidget {
 }
 
 class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
-  double _heading = 0;
-  double _qiblaDirection = 0;
+  double _heading = 0.0;
+  double _qiblaDirection = 0.0;
   Position? _position;
+
   bool _loading = true;
-  String _status = 'Loading...';
+
+  // status keys instead of direct translated text
+  String _statusKey = 'loading';
 
   StreamSubscription<CompassEvent>? _compassSubscription;
+  bool _hasVibrated = false;
 
   @override
   void initState() {
     super.initState();
-    _initQibla();
+
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initQibla();
+    });
   }
 
   Future<void> _initQibla() async {
-    final position = await LocationService.getCurrentLocation();
+    try {
+      final position = await LocationService.getCurrentLocation();
 
-    if (position == null) {
-      setState(() {
-        _loading = false;
-        _status = 'Location permission denied or GPS is off.';
-      });
-      return;
-    }
-
-    final qibla = QiblaService.calculateQiblaDirection(
-      position.latitude,
-      position.longitude,
-    );
-
-    _compassSubscription = FlutterCompass.events?.listen((event) {
-      if (!mounted) return;
-
-      if (event.heading == null) {
+      if (position == null) {
         setState(() {
           _loading = false;
-          _status = 'Compass not available on this device';
+          _statusKey = 'locationDenied';
         });
         return;
       }
 
-      double newHeading = event.heading!;
+      final qibla = QiblaService.calculateQiblaDirection(
+        position.latitude,
+        position.longitude,
+      );
 
-      // Smooth compass movement
-      _heading = (_heading * 0.8) + (newHeading * 0.2);
+      _position = position;
+      _qiblaDirection = qibla;
 
-      setState(() {
-        _qiblaDirection = qibla;
-        _position = position;
-        _loading = false;
-        _status = 'Ready';
+      final compassStream = FlutterCompass.events;
+
+      if (compassStream == null) {
+        setState(() {
+          _loading = false;
+          _statusKey = 'compassUnavailable';
+        });
+        return;
+      }
+
+      _compassSubscription = compassStream.listen((event) async {
+        if (!mounted) return;
+
+        if (event.heading == null) {
+          setState(() {
+            _loading = false;
+            _statusKey = 'compassUnavailable';
+          });
+          return;
+        }
+
+        final newHeading = (event.heading! + 360) % 360;
+
+        setState(() {
+          _heading = newHeading;
+          _loading = false;
+          _statusKey = 'ready';
+        });
+
+        final difference = (_heading - _qiblaDirection).abs();
+        final isFacingQibla = difference < 10 || difference > 350;
+
+        if (isFacingQibla && !_hasVibrated) {
+          final hasVibrator = await Vibration.hasVibrator() ?? false;
+          if (hasVibrator) {
+            Vibration.vibrate(duration: 250);
+          }
+          _hasVibrated = true;
+        }
+
+        if (!isFacingQibla) {
+          _hasVibrated = false;
+        }
       });
-    });
+    } catch (e) {
+      setState(() {
+        _loading = false;
+        _statusKey = 'error';
+      });
+    }
+  }
+
+  String _getLocalizedStatus(AppLocalizations loc) {
+    switch (_statusKey) {
+      case 'locationDenied':
+        return loc.locationPermissionDenied;
+      case 'compassUnavailable':
+        return loc.compassNotAvailable;
+      case 'ready':
+        return loc.readyStatus;
+      case 'loading':
+        return loc.loadingStatus;
+      case 'error':
+        return 'Error';
+      default:
+        return loc.loadingStatus;
+    }
   }
 
   @override
@@ -82,7 +138,8 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
 
-    bool isFacingQibla = ((_heading - _qiblaDirection).abs() < 10);
+    final difference = (_heading - _qiblaDirection).abs();
+    final isFacingQibla = difference < 10 || difference > 350;
 
     return Scaffold(
       drawer: const AppDrawer(),
@@ -97,7 +154,6 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
           padding: const EdgeInsets.all(20),
           child: SingleChildScrollView(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CompassWidget(
                   heading: _heading,
@@ -106,21 +162,21 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
                 const SizedBox(height: 30),
 
                 Text(
-                  'Heading: ${_heading.toStringAsFixed(1)}°',
+                  '${loc.headingLabel}: ${_heading.toStringAsFixed(1)}°',
                   style: const TextStyle(fontSize: 20),
                 ),
                 const SizedBox(height: 10),
 
                 Text(
-                  'Qibla Direction: ${_qiblaDirection.toStringAsFixed(1)}°',
+                  '${loc.qiblaDirectionLabel}: ${_qiblaDirection.toStringAsFixed(1)}°',
                   style: const TextStyle(fontSize: 20),
                 ),
                 const SizedBox(height: 20),
 
                 Text(
                   isFacingQibla
-                      ? "You are facing Qibla"
-                      : "Adjust direction",
+                      ? loc.facingQibla
+                      : loc.adjustDirection,
                   style: TextStyle(
                     fontSize: 18,
                     fontWeight: FontWeight.bold,
@@ -132,8 +188,8 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
 
                 if (_position != null)
                   Text(
-                    'Lat: ${_position!.latitude.toStringAsFixed(4)}, '
-                        'Lng: ${_position!.longitude.toStringAsFixed(4)}',
+                    '${loc.latLabel}: ${_position!.latitude.toStringAsFixed(4)}\n'
+                        '${loc.lngLabel}: ${_position!.longitude.toStringAsFixed(4)}',
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 16),
                   ),
@@ -141,7 +197,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
                 const SizedBox(height: 20),
 
                 Text(
-                  _status,
+                  _getLocalizedStatus(loc),
                   style: const TextStyle(
                     fontSize: 16,
                     color: Colors.grey,
@@ -151,10 +207,10 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
 
                 const SizedBox(height: 20),
 
-                const Text(
-                  'Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects.',
+                Text(
+                  loc.calibrationMessage,
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 16),
+                  style: const TextStyle(fontSize: 16),
                 ),
               ],
             ),

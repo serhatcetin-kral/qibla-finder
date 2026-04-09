@@ -20,5 +20,17 @@
   "developer": "Developer",
   "version": "Version",
   "disclaimer": "Compass accuracy may vary depending on your device and environment.",
-  "selectLanguage": "Select Language"
+  "selectLanguage": "Select Language",
+
+  "headingLabel": "Heading",
+  "qiblaDirectionLabel": "Qibla Direction",
+  "facingQibla": "You are facing Qibla",
+  "adjustDirection": "Adjust direction",
+  "locationPermissionDenied": "Location permission denied or GPS is off.",
+  "compassNotAvailable": "Compass not available on this device",
+  "readyStatus": "Ready",
+  "loadingStatus": "Loading...",
+  "latLabel": "Lat",
+  "lngLabel": "Lng",
+  "calibrationMessage": "Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects."
 }

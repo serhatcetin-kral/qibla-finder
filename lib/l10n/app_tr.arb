@@ -20,5 +20,17 @@
   "developer": "Geliştirici",
   "version": "Versiyon",
   "disclaimer": "Pusula doğruluğu cihazınıza ve bulunduğunuz ortama göre değişebilir.",
-  "selectLanguage": "Dil Seç"
+  "selectLanguage": "Dil Seç",
+
+  "headingLabel": "Yön",
+  "qiblaDirectionLabel": "Kıble Yönü",
+  "facingQibla": "Kıbleye dönüksünüz",
+  "adjustDirection": "Yönü ayarlayın",
+  "locationPermissionDenied": "Konum izni verilmedi veya GPS kapalı.",
+  "compassNotAvailable": "Bu cihazda pusula kullanılamıyor",
+  "readyStatus": "Hazır",
+  "loadingStatus": "Yükleniyor...",
+  "latLabel": "Enlem",
+  "lngLabel": "Boylam",
+  "calibrationMessage": "Pusulayı kalibre etmek için telefonunuzu 8 şeklinde hareket ettirin.\nMetal nesnelerden uzak tutun."
 }

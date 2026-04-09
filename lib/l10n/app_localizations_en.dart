@@ -71,4 +71,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectLanguage => 'Select Language';
+
+  @override
+  String get headingLabel => 'Heading';
+
+  @override
+  String get qiblaDirectionLabel => 'Qibla Direction';
+
+  @override
+  String get facingQibla => 'You are facing Qibla';
+
+  @override
+  String get adjustDirection => 'Adjust direction';
+
+  @override
+  String get locationPermissionDenied =>
+      'Location permission denied or GPS is off.';
+
+  @override
+  String get compassNotAvailable => 'Compass not available on this device';
+
+  @override
+  String get readyStatus => 'Ready';
+
+  @override
+  String get loadingStatus => 'Loading...';
+
+  @override
+  String get latLabel => 'Lat';
+
+  @override
+  String get lngLabel => 'Lng';
+
+  @override
+  String get calibrationMessage =>
+      'Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects.';
 }

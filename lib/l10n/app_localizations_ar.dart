@@ -70,4 +70,38 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectLanguage => 'اختر اللغة';
+
+  @override
+  String get headingLabel => 'الاتجاه';
+
+  @override
+  String get qiblaDirectionLabel => 'اتجاه القبلة';
+
+  @override
+  String get facingQibla => 'أنت تواجه القبلة';
+
+  @override
+  String get adjustDirection => 'عدّل الاتجاه';
+
+  @override
+  String get locationPermissionDenied => 'تم رفض إذن الموقع أو أن GPS مغلق.';
+
+  @override
+  String get compassNotAvailable => 'البوصلة غير متوفرة على هذا الجهاز';
+
+  @override
+  String get readyStatus => 'جاهز';
+
+  @override
+  String get loadingStatus => 'جارٍ التحميل...';
+
+  @override
+  String get latLabel => 'خط العرض';
+
+  @override
+  String get lngLabel => 'خط الطول';
+
+  @override
+  String get calibrationMessage =>
+      'حرّك هاتفك على شكل الرقم 8 لمعايرة البوصلة.\nأبعده عن الأجسام المعدنية.';
 }

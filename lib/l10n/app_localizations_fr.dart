@@ -71,4 +71,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get selectLanguage => 'Choisir la langue';
+
+  @override
+  String get headingLabel => 'Direction';
+
+  @override
+  String get qiblaDirectionLabel => 'Direction de la Qibla';
+
+  @override
+  String get facingQibla => 'Vous êtes face à la Qibla';
+
+  @override
+  String get adjustDirection => 'Ajustez la direction';
+
+  @override
+  String get locationPermissionDenied =>
+      'Autorisation de localisation refusée ou GPS désactivé.';
+
+  @override
+  String get compassNotAvailable => 'Boussole non disponible sur cet appareil';
+
+  @override
+  String get readyStatus => 'Prêt';
+
+  @override
+  String get loadingStatus => 'Chargement...';
+
+  @override
+  String get latLabel => 'Lat';
+
+  @override
+  String get lngLabel => 'Lng';
+
+  @override
+  String get calibrationMessage =>
+      'Déplacez votre téléphone en forme de 8 pour calibrer la boussole.\nGardez-le éloigné des objets métalliques.';
 }

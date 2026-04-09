@@ -71,4 +71,39 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get selectLanguage => 'Dil Seç';
+
+  @override
+  String get headingLabel => 'Yön';
+
+  @override
+  String get qiblaDirectionLabel => 'Kıble Yönü';
+
+  @override
+  String get facingQibla => 'Kıbleye dönüksünüz';
+
+  @override
+  String get adjustDirection => 'Yönü ayarlayın';
+
+  @override
+  String get locationPermissionDenied =>
+      'Konum izni verilmedi veya GPS kapalı.';
+
+  @override
+  String get compassNotAvailable => 'Bu cihazda pusula kullanılamıyor';
+
+  @override
+  String get readyStatus => 'Hazır';
+
+  @override
+  String get loadingStatus => 'Yükleniyor...';
+
+  @override
+  String get latLabel => 'Enlem';
+
+  @override
+  String get lngLabel => 'Boylam';
+
+  @override
+  String get calibrationMessage =>
+      'Pusulayı kalibre etmek için telefonunuzu 8 şeklinde hareket ettirin.\nMetal nesnelerden uzak tutun.';
 }

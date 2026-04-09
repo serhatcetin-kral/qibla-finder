@@ -10,6 +10,7 @@ import 'services/settings_service.dart';
 import 'screens/google_qibla_screen.dart';
 import 'l10n/app_localizations.dart';
 import 'screens/qibla_compass_screen.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 

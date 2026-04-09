@@ -20,5 +20,17 @@
   "developer": "Développeur",
   "version": "Version",
   "disclaimer": "La précision de la boussole peut varier selon votre appareil et votre environnement.",
-  "selectLanguage": "Choisir la langue"
+  "selectLanguage": "Choisir la langue",
+
+  "headingLabel": "Direction",
+  "qiblaDirectionLabel": "Direction de la Qibla",
+  "facingQibla": "Vous êtes face à la Qibla",
+  "adjustDirection": "Ajustez la direction",
+  "locationPermissionDenied": "Autorisation de localisation refusée ou GPS désactivé.",
+  "compassNotAvailable": "Boussole non disponible sur cet appareil",
+  "readyStatus": "Prêt",
+  "loadingStatus": "Chargement...",
+  "latLabel": "Lat",
+  "lngLabel": "Lng",
+  "calibrationMessage": "Déplacez votre téléphone en forme de 8 pour calibrer la boussole.\nGardez-le éloigné des objets métalliques."
 }
