@@ -23,8 +23,6 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
   Position? _position;
 
   bool _loading = true;
-
-  // status keys instead of direct translated text
   String _statusKey = 'loading';
 
   StreamSubscription<CompassEvent>? _compassSubscription;
@@ -33,15 +31,25 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
   @override
   void initState() {
     super.initState();
-
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _initQibla();
     });
   }
 
   Future<void> _initQibla() async {
+    _compassSubscription?.cancel();
+
+    if (!mounted) return;
+    setState(() {
+      _loading = true;
+      _statusKey = 'loading';
+      _position = null;
+    });
+
     try {
       final position = await LocationService.getCurrentLocation();
+
+      if (!mounted) return;
 
       if (position == null) {
         setState(() {
@@ -103,7 +111,8 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
           _hasVibrated = false;
         }
       });
-    } catch (e) {
+    } catch (_) {
+      if (!mounted) return;
       setState(() {
         _loading = false;
         _statusKey = 'error';
@@ -128,6 +137,66 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
     }
   }
 
+  Widget _buildPermissionDeniedView(AppLocalizations loc) {
+    return Padding(
+      padding: const EdgeInsets.all(24),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(
+            Icons.location_off,
+            size: 90,
+            color: Colors.red.shade400,
+          ),
+          const SizedBox(height: 24),
+          Text(
+            loc.locationPermissionDenied,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 16),
+          const Text(
+            'Location is needed only to calculate the Qibla direction from your current position.',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              fontSize: 16,
+              color: Colors.black87,
+            ),
+          ),
+          const SizedBox(height: 28),
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: ElevatedButton.icon(
+              onPressed: _initQibla,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Try Again'),
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.teal,
+                foregroundColor: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            height: 52,
+            child: OutlinedButton.icon(
+              onPressed: () async {
+                await Geolocator.openAppSettings();
+              },
+              icon: const Icon(Icons.settings),
+              label: const Text('Open Settings'),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   void dispose() {
     _compassSubscription?.cancel();
@@ -137,6 +206,17 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
   @override
   Widget build(BuildContext context) {
     final loc = AppLocalizations.of(context)!;
+
+    if (!_loading && _statusKey == 'locationDenied') {
+      return Scaffold(
+        drawer: const AppDrawer(),
+        appBar: AppBar(
+          title: Text(loc.compassQibla),
+          centerTitle: true,
+        ),
+        body: _buildPermissionDeniedView(loc),
+      );
+    }
 
     final difference = (_heading - _qiblaDirection).abs();
     final isFacingQibla = difference < 10 || difference > 350;
@@ -160,19 +240,16 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
                   qiblaDirection: _qiblaDirection,
                 ),
                 const SizedBox(height: 30),
-
                 Text(
                   '${loc.headingLabel}: ${_heading.toStringAsFixed(1)}°',
                   style: const TextStyle(fontSize: 20),
                 ),
                 const SizedBox(height: 10),
-
                 Text(
                   '${loc.qiblaDirectionLabel}: ${_qiblaDirection.toStringAsFixed(1)}°',
                   style: const TextStyle(fontSize: 20),
                 ),
                 const SizedBox(height: 20),
-
                 Text(
                   isFacingQibla
                       ? loc.facingQibla
@@ -183,9 +260,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
                     color: isFacingQibla ? Colors.green : Colors.red,
                   ),
                 ),
-
                 const SizedBox(height: 20),
-
                 if (_position != null)
                   Text(
                     '${loc.latLabel}: ${_position!.latitude.toStringAsFixed(4)}\n'
@@ -193,9 +268,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 16),
                   ),
-
                 const SizedBox(height: 20),
-
                 Text(
                   _getLocalizedStatus(loc),
                   style: const TextStyle(
@@ -204,9 +277,7 @@ class _QiblaCompassScreenState extends State<QiblaCompassScreen> {
                   ),
                   textAlign: TextAlign.center,
                 ),
-
                 const SizedBox(height: 20),
-
                 Text(
                   loc.calibrationMessage,
                   textAlign: TextAlign.center,
