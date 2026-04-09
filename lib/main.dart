@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'screens/splash_screen.dart';
@@ -6,13 +7,19 @@ import 'screens/language_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/about_screen.dart';
-import 'services/settings_service.dart';
-import 'screens/google_qibla_screen.dart';
-import 'l10n/app_localizations.dart';
 import 'screens/qibla_compass_screen.dart';
+import 'screens/google_qibla_screen.dart';
+import 'services/settings_service.dart';
+
+import 'l10n/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // 🔒 LOCK APP TO PORTRAIT ONLY
+  await SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+  ]);
 
   final savedLanguageCode = await SettingsService.getLanguageCode();
 
