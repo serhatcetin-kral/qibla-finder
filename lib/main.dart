@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-
+//import 'services/purchase_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/language_screen.dart';
 import 'screens/home_screen.dart';
@@ -12,7 +12,7 @@ import 'screens/google_qibla_screen.dart';
 import 'services/settings_service.dart';
 
 import 'l10n/app_localizations.dart';
-
+// import 'screens/support_screen.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -22,7 +22,7 @@ void main() async {
   ]);
 
   final savedLanguageCode = await SettingsService.getLanguageCode();
-
+  // await PurchaseService.init();
   runApp(MyApp(savedLanguageCode: savedLanguageCode));
 }
 
@@ -86,6 +86,7 @@ class _MyAppState extends State<MyApp> {
         '/about': (context) => const AboutScreen(),
         '/compass': (context) => const QiblaCompassScreen(),
         '/google': (context) => const GoogleQiblaScreen(),
+        // '/support': (context) => const SupportScreen(),
       },
     );
   }

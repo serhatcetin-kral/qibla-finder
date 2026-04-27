@@ -56,7 +56,13 @@ class AppDrawer extends StatelessWidget {
           ),
 
           const Divider(),
-
+          // ListTile(
+          //   leading: const Icon(Icons.favorite),
+          //   title: const Text('Support the App'),
+          //   onTap: () {
+          //     Navigator.pushReplacementNamed(context, '/support');
+          //   },
+          // ),
           /// SETTINGS
           ListTile(
             leading: const Icon(Icons.settings),
