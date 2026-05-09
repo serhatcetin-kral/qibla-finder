@@ -311,6 +311,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects.'**
   String get calibrationMessage;
+
+  /// No description provided for @qibla.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla'**
+  String get qibla;
 }
 
 class _AppLocalizationsDelegate

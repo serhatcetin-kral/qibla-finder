@@ -106,4 +106,7 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Двигайте телефон в форме восьмерки для калибровки компаса.\nДержитесь подальше от металлических предметов.';
+
+  @override
+  String get qibla => 'Кибла';
 }

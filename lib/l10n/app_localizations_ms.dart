@@ -106,4 +106,7 @@ class AppLocalizationsMs extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Gerakkan telefon anda dalam bentuk angka 8 untuk menentukur kompas.\nJauhkan daripada objek logam.';
+
+  @override
+  String get qibla => 'Kiblat';
 }

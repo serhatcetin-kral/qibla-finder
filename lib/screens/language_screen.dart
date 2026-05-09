@@ -63,6 +63,12 @@ class _LanguageScreenState extends State<LanguageScreen> {
           setState(() {
             _selectedLanguage = code;
           });
+
+          // Change language instantly
+          MyApp.setLocale(
+            context,
+            Locale(code),
+          );
         },
       ),
     );

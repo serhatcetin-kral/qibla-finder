@@ -32,5 +32,6 @@
   "loadingStatus": "Cargando...",
   "latLabel": "Lat",
   "lngLabel": "Lng",
-  "calibrationMessage": "Mueve tu teléfono en forma de 8 para calibrar la brújula.\nMantente alejado de objetos metálicos."
+  "calibrationMessage": "Mueve tu teléfono en forma de 8 para calibrar la brújula.\nMantente alejado de objetos metálicos.",
+  "qibla": "Qibla"
 }

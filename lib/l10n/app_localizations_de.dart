@@ -106,4 +106,7 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Bewege dein Telefon in einer Acht, um den Kompass zu kalibrieren.\nHalte Abstand von Metallobjekten.';
+
+  @override
+  String get qibla => 'Qibla';
 }

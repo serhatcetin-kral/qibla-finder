@@ -32,5 +32,6 @@
   "loadingStatus": "加载中...",
   "latLabel": "纬度",
   "lngLabel": "经度",
-  "calibrationMessage": "以数字8的方式移动手机来校准指南针。\n请远离金属物体。"
+  "calibrationMessage": "以数字8的方式移动手机来校准指南针。\n请远离金属物体。",
+  "qibla": "朝拜方向"
 }

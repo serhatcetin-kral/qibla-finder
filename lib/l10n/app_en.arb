@@ -22,6 +22,7 @@
   "disclaimer": "Compass accuracy may vary depending on your device and environment.",
   "selectLanguage": "Select Language",
 
+
   "headingLabel": "Heading",
   "qiblaDirectionLabel": "Qibla Direction",
   "facingQibla": "You are facing Qibla",
@@ -32,5 +33,6 @@
   "loadingStatus": "Loading...",
   "latLabel": "Lat",
   "lngLabel": "Lng",
-  "calibrationMessage": "Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects."
+  "calibrationMessage": "Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects.",
+  "qibla": "Qibla"
 }

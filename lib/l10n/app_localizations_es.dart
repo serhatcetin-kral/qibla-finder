@@ -106,4 +106,7 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Mueve tu teléfono en forma de 8 para calibrar la brújula.\nMantente alejado de objetos metálicos.';
+
+  @override
+  String get qibla => 'Qibla';
 }

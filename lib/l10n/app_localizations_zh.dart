@@ -103,4 +103,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get calibrationMessage => '以数字8的方式移动手机来校准指南针。\n请远离金属物体。';
+
+  @override
+  String get qibla => '朝拜方向';
 }

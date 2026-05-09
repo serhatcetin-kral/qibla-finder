@@ -32,5 +32,6 @@
   "loadingStatus": "Memuat...",
   "latLabel": "Lat",
   "lngLabel": "Lng",
-  "calibrationMessage": "Gerakkan ponsel Anda membentuk angka 8 untuk mengkalibrasi kompas.\nJauhkan dari benda logam."
+  "calibrationMessage": "Gerakkan ponsel Anda membentuk angka 8 untuk mengkalibrasi kompas.\nJauhkan dari benda logam.",
+  "qibla": "Kiblat"
 }

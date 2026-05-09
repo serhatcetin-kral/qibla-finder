@@ -106,4 +106,7 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'कंपास को कैलिब्रेट करने के लिए अपने फोन को 8 के आकार में घुमाएँ।\nधातु की वस्तुओं से दूर रहें।';
+
+  @override
+  String get qibla => 'क़िबला';
 }

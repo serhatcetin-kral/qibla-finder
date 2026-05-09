@@ -1,6 +1,6 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
-
+import '../l10n/app_localizations.dart';
 class CompassWidget extends StatelessWidget {
   final double heading;
   final double qiblaDirection;
@@ -162,9 +162,9 @@ class CompassWidget extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                     border: Border.all(color: Colors.red.shade200),
                   ),
-                  child: const Text(
-                    'Qibla',
-                    style: TextStyle(
+                  child: Text(
+                    AppLocalizations.of(context)!.qibla,
+                    style: const TextStyle(
                       fontWeight: FontWeight.bold,
                       color: Colors.red,
                       fontSize: 16,

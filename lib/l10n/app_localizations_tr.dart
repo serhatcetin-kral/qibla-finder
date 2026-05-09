@@ -106,4 +106,7 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Pusulayı kalibre etmek için telefonunuzu 8 şeklinde hareket ettirin.\nMetal nesnelerden uzak tutun.';
+
+  @override
+  String get qibla => 'Kıble';
 }

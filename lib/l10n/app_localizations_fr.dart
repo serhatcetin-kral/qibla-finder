@@ -106,4 +106,7 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Déplacez votre téléphone en forme de 8 pour calibrer la boussole.\nGardez-le éloigné des objets métalliques.';
+
+  @override
+  String get qibla => 'Qibla';
 }

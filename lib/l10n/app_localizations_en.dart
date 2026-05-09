@@ -106,4 +106,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Move your phone in a figure 8 motion to calibrate the compass.\nKeep away from metal objects.';
+
+  @override
+  String get qibla => 'Qibla';
 }

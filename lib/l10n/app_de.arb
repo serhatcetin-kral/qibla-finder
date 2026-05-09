@@ -32,5 +32,6 @@
   "loadingStatus": "Wird geladen...",
   "latLabel": "Breitengrad",
   "lngLabel": "Längengrad",
-  "calibrationMessage": "Bewege dein Telefon in einer Acht, um den Kompass zu kalibrieren.\nHalte Abstand von Metallobjekten."
+  "calibrationMessage": "Bewege dein Telefon in einer Acht, um den Kompass zu kalibrieren.\nHalte Abstand von Metallobjekten.",
+  "qibla": "Qibla"
 }

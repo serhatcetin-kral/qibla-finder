@@ -32,5 +32,6 @@
   "loadingStatus": "Yükleniyor...",
   "latLabel": "Enlem",
   "lngLabel": "Boylam",
-  "calibrationMessage": "Pusulayı kalibre etmek için telefonunuzu 8 şeklinde hareket ettirin.\nMetal nesnelerden uzak tutun."
+  "calibrationMessage": "Pusulayı kalibre etmek için telefonunuzu 8 şeklinde hareket ettirin.\nMetal nesnelerden uzak tutun.",
+  "qibla": "Kıble"
 }

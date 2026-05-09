@@ -104,4 +104,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'حرّك هاتفك على شكل الرقم 8 لمعايرة البوصلة.\nأبعده عن الأجسام المعدنية.';
+
+  @override
+  String get qibla => 'القبلة';
 }

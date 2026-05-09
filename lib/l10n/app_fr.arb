@@ -32,5 +32,6 @@
   "loadingStatus": "Chargement...",
   "latLabel": "Lat",
   "lngLabel": "Lng",
-  "calibrationMessage": "Déplacez votre téléphone en forme de 8 pour calibrer la boussole.\nGardez-le éloigné des objets métalliques."
+  "calibrationMessage": "Déplacez votre téléphone en forme de 8 pour calibrer la boussole.\nGardez-le éloigné des objets métalliques.",
+  "qibla": "Qibla"
 }

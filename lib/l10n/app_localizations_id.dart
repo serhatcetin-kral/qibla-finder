@@ -106,4 +106,7 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'Gerakkan ponsel Anda membentuk angka 8 untuk mengkalibrasi kompas.\nJauhkan dari benda logam.';
+
+  @override
+  String get qibla => 'Kiblat';
 }

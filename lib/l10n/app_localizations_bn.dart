@@ -106,4 +106,7 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get calibrationMessage =>
       'কম্পাস ক্যালিব্রেট করতে ফোনটি 8 আকৃতিতে নাড়ান।\nধাতব বস্তু থেকে দূরে রাখুন।';
+
+  @override
+  String get qibla => 'কিবলা';
 }
