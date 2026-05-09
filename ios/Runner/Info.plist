@@ -10,7 +10,7 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 
 	<key>CFBundleDisplayName</key>
-	<string>Qibla Finder</string>
+    <string>Muslim Qibla Finder</string>
 
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
@@ -90,6 +90,10 @@
 	<string>Your location is used only while using the app to determine the Qibla direction accurately.</string>
 
 
+<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>Your location is used to determine accurate Qibla direction.</string>
 
+<key>NSMotionUsageDescription</key>
+<string>Motion access improves compass accuracy.</string>
 </dict>
 </plist>

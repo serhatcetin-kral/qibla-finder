@@ -2,7 +2,7 @@ name: qibla_finder
 description: "A Qibla Finder app with compass, Google Qibla Finder, and multilingual support."
 publish_to: 'none'
 
-version: 1.0.0+6
+version: 2.0.0+2
 
 environment:
   sdk: ^3.11.0
