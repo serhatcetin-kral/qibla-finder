@@ -37,7 +37,7 @@ class AboutScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 20),
                 Text(
-                  '${loc.version}: 2.0.0+2',
+                  '${loc.version}: 3.0.0+3',
                   style: const TextStyle(fontSize: 18),
                 ),
                 const SizedBox(height: 10),

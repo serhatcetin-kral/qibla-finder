@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/app_drawer.dart';
+import '../widgets/banner_ad_widget.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -85,6 +86,11 @@ class HomeScreen extends StatelessWidget {
                 Navigator.pushNamed(context, '/google');
               },
             ),
+            const Spacer(),
+
+            const BannerAdWidget(),
+
+            const SizedBox(height: 6),
           ],
         ),
       ),

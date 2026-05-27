@@ -95,5 +95,7 @@
 
 <key>NSMotionUsageDescription</key>
 <string>Motion access improves compass accuracy.</string>
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-6282915034498194~5915486903</string>
 </dict>
 </plist>

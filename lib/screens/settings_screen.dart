@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../l10n/app_localizations.dart';
 import '../widgets/app_drawer.dart';
+import '../widgets/banner_ad_widget.dart';
 import 'language_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -38,8 +39,15 @@ class SettingsScreen extends StatelessWidget {
               },
             ),
           ),
+          const SizedBox(height: 30),
+
+          const BannerAdWidget(),
+
+          const SizedBox(height: 10),
         ],
+
       ),
+
     );
   }
 }

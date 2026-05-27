@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
 //import 'services/purchase_service.dart';
 import 'screens/splash_screen.dart';
 import 'screens/language_screen.dart';
@@ -14,8 +15,9 @@ import 'services/settings_service.dart';
 import 'l10n/app_localizations.dart';
 // import 'screens/support_screen.dart';
 void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
 
+  WidgetsFlutterBinding.ensureInitialized();
+  await MobileAds.instance.initialize();
   // 🔒 LOCK APP TO PORTRAIT ONLY
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
